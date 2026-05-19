@@ -1,0 +1,171 @@
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Ajouter un médecin</h5>
+<a routerLink="/dashborad/addDoctor" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+<form   [formGroup]="formMedecin" (ngSubmit)="saveMedecin()">
+
+<div class="row">
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Prénom</label>
+<input type="text" class="form-control" formControlName="prenom" name="prenom" [class.is-invalid]="formMedecin.get('prenom')?.invalid && formMedecin.get('prenom')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('prenom')?.errors?.['required']">Le prénom est obligatoire.</div>
+<div class="invalid-feedback" *ngIf="f('prenom')?.errors?.['pattern']">Lettres uniquement (pas de chiffres).</div>
+</div>
+
+ 
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Nom</label>
+<input type="text" class="form-control"   formControlName="nom" name="nom" [class.is-invalid]="formMedecin.get('nom')?.invalid && formMedecin.get('nom')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('nom')?.errors?.['required']">Le nom est obligatoire.</div>
+<div class="invalid-feedback" *ngIf="f('nom')?.errors?.['pattern']">Lettres uniquement (pas de chiffres).</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Téléphone</label>
+<input type="tel" class="form-control" formControlName="telephone"  [class.is-invalid]="formMedecin.get('telephone')?.invalid && formMedecin.get('telephone')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('telephone')?.errors?.['required']">Le téléphone est obligatoire.</div>
+<div class="invalid-feedback" *ngIf="f('telephone')?.errors?.['pattern']">Doit contenir exactement 8 chiffres.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">CIN</label>
+<input type="text" class="form-control"  formControlName="nationalID" name="cin" [class.is-invalid]="formMedecin.get('nationalID')?.invalid && formMedecin.get('nationalID')?.touched" required>
+
+    <div class="invalid-feedback" *ngIf="f('nationalID')?.errors?.['required']">Le CIN est obligatoire.</div>
+    <div class="invalid-feedback" *ngIf="f('nationalID')?.errors?.['pattern']">Le CIN doit contenir exactement 12 chiffres.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Date de naissance</label>
+<input type="date" class="form-control" formControlName="dateNaissance"  [class.is-invalid]="formMedecin.get('dateNaissance')?.invalid && formMedecin.get('dateNaissance')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('dateNaissance')?.errors?.['required']">La date de naissance est obligatoire.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Adresse</label>
+<input type="text" class="form-control" formControlName="ville" name="ville" [class.is-invalid]="formMedecin.get('ville')?.invalid && formMedecin.get('ville')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('ville')?.errors?.['required']">L'adresse est obligatoire.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Email</label>
+<input type="email" class="form-control" formControlName="username" name="email" [class.is-invalid]="formMedecin.get('username')?.invalid && formMedecin.get('username')?.touched"  required>
+<div class="invalid-feedback" *ngIf="f('username')?.errors?.['required']">L'email est obligatoire.</div>
+    <div class="invalid-feedback" *ngIf="f('username')?.errors?.['email']">L'email doit être valide et contenir @.</div>
+    <div class="invalid-feedback" *ngIf="f('username')?.errors?.['emailTaken']">Cet email est déjà utilisé.</div>
+</div>
+</div>
+
+
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Mot de passe</label>
+<input type="password" class="form-control" formControlName="motDePasse" name="password" [class.is-invalid]="formMedecin.get('motDePasse')?.invalid && formMedecin.get('motDePasse')?.touched"  required>
+<div class="invalid-feedback" *ngIf="f('motDePasse')?.errors?.['required']">Le mot de passe est obligatoire.</div>
+    <ng-container *ngIf="f('motDePasse')?.errors?.['passwordStrength'] && f('motDePasse')?.touched">
+      <div class="invalid-feedback d-block" *ngFor="let msg of passwordErrors">{{ msg }}</div>
+    </ng-container>
+    <div class="invalid-feedback" *ngIf="f('motDePasse')?.errors?.['mdpTaken']">Ce mot de passe est déjà utilisé.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Sexe</label>
+<select class="form-control" formControlName="sexe" name="sexe" [class.is-invalid]="formMedecin.get('sexe')?.invalid && formMedecin.get('sexe')?.touched" required>
+<option value="">Choisir</option>
+<option value="homme">Homme</option>
+<option value="femme">Femme</option>
+</select>
+
+<div class="invalid-feedback">Veuillez sélectionner le sexe.</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Spécialité</label>
+<input type="text" class="form-control" formControlName="specialite" name="specialite" [class.is-invalid]="formMedecin.get('specialite')?.invalid && formMedecin.get('specialite')?.touched" required>
+<div class="invalid-feedback" *ngIf="f('specialite')?.errors?.['required']">La spécialité est obligatoire.</div>
+<div class="invalid-feedback" *ngIf="f('specialite')?.errors?.['pattern']">Lettres uniquement.</div>
+ 
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Liste des services</label>
+<select class="form-control" formControlName="id_srv" name="service" [class.is-invalid]="formMedecin.get('id_srv')?.invalid && formMedecin.get('id_srv')?.touched" required>
+<option value="">Choisir un service</option>
+<option *ngFor="let s of services" [value]="s.id">{{ s.nom }}</option>
+</select>
+<div class="invalid-feedback">Veuillez sélectionner un service.</div>
+</div>
+</div>
+ <div class="col-12 col-sm-6">
+<div class="mb-3">
+      <label class="mb-2">Rôle :</label>
+      <select formControlName="role" class="form-control" [class.is-invalid]="formMedecin.get('role')?.invalid && formMedecin.get('role')?.touched" required>
+        <option value="">-- Choisir --</option>
+        <option value="Secrétaire">Secrétaire</option>
+        <option value="MEDECIN">Médecin</option>
+        <option value="PATIENT">Patient</option>
+      </select>
+      <div class="invalid-feedback">Veuillez sélectionner un rôle.</div>
+    </div>
+    </div>
+
+ <!-- ── Champ Image ──────────────────────────────────── -->
+    <div class="col-12 col-sm-6">
+<div class="mb-3">
+      <label class="mb-2">Image :</label>
+      <!-- Aperçu de l'image actuelle ou nouvelle -->
+    <div *ngIf="imagePreview" class="mb-2">
+      <img [src]="imagePreview" alt="Aperçu"
+        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+    </div>
+        <input
+          type="file"
+          class="form-control"
+          name="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          id="inputGroupFile01" />
+    </div>
+    </div>
+
+</div>
+
+<button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+
+</form>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+

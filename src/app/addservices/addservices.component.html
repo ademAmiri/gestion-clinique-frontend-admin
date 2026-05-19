@@ -1,0 +1,70 @@
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-7 col-auto">
+                    <h3 class="page-title">Services</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a routerLink="/dashborad/mainAdmin">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-5 col">
+                    <a routerLink="/dashborad/addservice" class="btn btn-primary float-end mt-2">Ajouter</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="datatable table table-hover table-center mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Service</th>
+                                        <th>Montant</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let s of services" >
+                                        <td>#S{{s.id}}</td>
+                                        <td>
+                                            <h2 class="table-avatar">
+                                                <a href="profile.html" class="avatar avatar-sm me-2">
+                                                    <img class="avatar-img"
+                                                        [src]="'http://localhost:8082/images/' + s.image" alt="Speciality Image">
+                                                </a>
+                                                <a href="profile.html">{{s.nom}}</a>
+                                            </h2>
+                                        </td>
+                                        <td>{{s.montant}} Dt</td>
+                                        <td>
+                                            <div class="actions">
+                                                <a [routerLink]="['/dashborad/editService', s.id]" class="btn btn-sm bg-success-light">
+                                                    <i class="fe fe-pencil"></i> Modifier
+                                                </a>
+                                                <a (click)="deleteService(s.id)"
+                                                    class="btn btn-sm bg-danger-light">
+                                                    <i class="fe fe-trash"></i> Supprimer
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                  
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

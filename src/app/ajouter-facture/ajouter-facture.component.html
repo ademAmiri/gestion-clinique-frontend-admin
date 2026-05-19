@@ -1,0 +1,58 @@
+
+<div class="page-wrapper">
+<div class="content container-fluid">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Ajouter Rapport de Facture</h5>
+<a class="btn-close" routerLink="/dashborad/rapportFact" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+<form [formGroup]="formFacture" (ngSubmit)="savefacteur()">
+<div class="row">
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Nom du Patient</label>
+<select class="form-control" formControlName="id_pat"  required>
+<option value="">--Choisir Patient--</option>
+<option *ngFor="let p of patients" [value]="p.id">{{ p.nom }} {{ p.prenom }}</option>
+</select>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Nom du Médecin</label>
+<select class="form-control" formControlName="id_med" (change)="onMedecinChange($event)"  required>
+<option value="">--Choisir Médecin--</option>
+<option *ngFor="let m of medecins" [value]="m.id">D. {{ m.nom }} {{ m.prenom }}</option>
+</select>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+  <div class="mb-3">
+    <label class="mb-2">Service</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="id_srv"
+      placeholder="Rempli automatiquement..."
+      readonly />
+  </div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Montant</label>
+<input type="text" class="form-control"  formControlName="montant"
+      placeholder="Rempli automatiquement..."
+      readonly />
+</div>
+</div>
+</div>
+<button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+

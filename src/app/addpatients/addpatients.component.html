@@ -1,0 +1,208 @@
+
+
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="page-header">
+<div class="row">
+<div class="col-sm-7 col-auto">
+<h3 class="page-title">Liste des Patients</h3>
+<ul class="breadcrumb">
+<li class="breadcrumb-item"><a routerLink="/dashborad/mainAdmin">Tableau de bord</a></li>
+</ul>
+</div>
+<div class="col-sm-5 col">
+<a routerLink="/dashborad/addpatient"  class="btn btn-primary float-end mt-2">Ajouter</a>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-sm-12">
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+
+
+
+<table class="datatable table table-hover table-center mb-0">
+<thead>
+<tr>
+<th>#</th>
+<th>Nom&Prénom</th>
+<th>Téléphone</th>
+<th>Email</th>
+<th>Mot de passe</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let p of patients">
+<td>#P{{p.id}}</td>
+<td>
+<h2 class="table-avatar">
+<a href="profile.html" class="avatar avatar-sm me-2"><img class="avatar-img rounded-circle"[src]="'http://localhost:8082/images/' + p.image" alt="User Image"></a>
+<a href="profile.html">{{p.prenom}}  {{p.nom}}</a>
+</h2>
+</td>
+
+<td>{{p.telephone}}</td>
+<td>{{p.email}}</td>
+<td>{{ p.motDePasseClair }}</td>
+<td>
+<div class="actions">
+<a class="btn btn-sm bg-success-light"  [routerLink]="['/dashborad/editpatient', p.id]">
+<i class="fe fe-pencil"></i> Modifier
+</a>
+<a (click)="deletePatient(p.id)" class="btn btn-sm bg-danger-light">
+<i class="fe fe-trash"></i> Supprimer
+</a>
+</div>
+</td>
+</tr>
+
+
+
+</tbody>
+</table>
+
+
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!---------------edit Patient------------------------------>
+<div class="modal fade" id="edit_specialities_details" aria-hidden="true" role="dialog">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Modifier Patient</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+<form>
+
+<div class="row">
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Prénom</label>
+<input type="text" class="form-control" name="prenom" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Nom</label>
+<input type="text" class="form-control" name="nom" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Téléphone</label>
+<input type="tel" class="form-control" name="telephone" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">CIN</label>
+<input type="text" class="form-control" name="cin" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Date de naissance</label>
+<input type="date" class="form-control" name="date_naissance" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Adresse</label>
+<input type="text" class="form-control" name="ville">
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Email</label>
+<input type="email" class="form-control" name="email" required>
+</div>
+</div>
+
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">mot de passe</label>
+<input type="password" class="form-control" name="password" required>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Sexe</label>
+<select class="form-control" name="sexe">
+<option value="">Choisir</option>
+<option value="homme">Homme</option>
+<option value="femme">Femme</option>
+</select>
+</div>
+</div>
+
+
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Etat civil</label>
+<select class="form-control" name="service">
+<option value="">Choisir un situation</option>
+<option value="consultation">CELIBATAIRE</option>
+<option value="cardiologie">MARIE</option>
+</select>
+</div>
+</div>
+
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Image</label>
+<input type="file" class="form-control" name="image">
+</div>
+</div>
+
+</div>
+
+<button type="submit" class="btn btn-primary w-100">Save</button>
+
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<!---------------delete Patient------------------------------>
+<div class="modal fade" id="delete_modal" aria-hidden="true" role="dialog">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-body">
+<div class="form-content p-2">
+<h4 class="modal-title">Supprimer</h4>
+<p class="mb-4">Êtes-vous sûr de vouloir supprimer?</p>
+<button type="button" class="btn btn-primary">Enregistrer</button>
+<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Fermer</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+

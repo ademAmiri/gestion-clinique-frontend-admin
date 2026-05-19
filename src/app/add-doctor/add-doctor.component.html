@@ -1,0 +1,94 @@
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="page-header">
+<div class="row">
+<div class="col-sm-7 col-auto">
+<h3 class="page-title">Liste des Médecins</h3>
+<ul class="breadcrumb">
+<li class="breadcrumb-item"><a routerLink="/dashborad/mainAdmin">Tableau de bord</a></li>
+</ul>
+</div>
+<div class="col-sm-5 col">
+<a routerLink="/dashborad/addDoctors" class="btn btn-primary float-end mt-2">Ajouter</a>
+</div>
+</div>
+</div>
+<div class="row">
+   
+<div class="col-sm-12">
+    
+<div class="card">
+  
+<div class="card-body">
+
+<div class="table-responsive">
+<table class="datatable table table-hover table-center mb-0">
+<thead>
+<tr>
+<th>#</th>    
+<th>Nom&Prénom</th>
+<th>Spécialité</th>
+<th>Email</th>
+<th>Mot de passe</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let d of medecins">
+<td>#D{{d.id}}</td>
+<td>
+<h2 class="table-avatar">
+<a href="profile.html" class="avatar avatar-sm me-2"><img class="avatar-img rounded-circle" [src]="'http://localhost:8082/images/' + d.image" alt="User Image"></a>
+<a href="profile.html">Dr .{{d.nom}}  {{d.prenom}}</a>
+</h2>
+</td>
+<td>{{d.specialite}}</td>
+<td>{{d.username}}</td>
+<td>{{ d.motDePasseClair }}</td>
+<td>
+<div class="actions">
+<a class="btn btn-sm bg-success-light"  [routerLink]="['/dashborad/editDoctor', d.id]">
+<i class="fe fe-pencil"></i> Modifier
+</a>
+<a class="btn btn-sm bg-danger-light" (click)="deleteMedecin(d.id)">
+<i class="fe fe-trash"></i> Supprimer
+</a>
+</div>
+</td>
+</tr>
+
+
+
+
+
+
+
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!--delete medecin-->
+<div class="modal fade" id="delete_modal" aria-hidden="true" role="dialog">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-body">
+<div class="form-content p-2">
+<h4 class="modal-title">Supprimer un médecin</h4>
+<p class="mb-4">Êtes-vous sûr de vouloir supprimer?</p>
+<button type="button" class="btn btn-primary">Enregistrer</button>
+<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Fermer</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+

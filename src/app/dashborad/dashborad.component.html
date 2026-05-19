@@ -1,0 +1,84 @@
+<app-header></app-header>
+<div class="sidebar" id="sidebar">
+<div class="sidebar-inner slimscroll">
+<div id="sidebar-menu" class="sidebar-menu">
+<ul>
+
+<li class="active">
+<span>Principal</span>
+</li>
+
+<li routerLinkActive="active">
+<a routerLink="/dashborad/mainAdmin"><i class="fe fe-home"></i> <span>Tableau de bord</span></a>
+</li>
+
+<li>
+<a routerLink="/dashborad/listrdv"><i class="fe fe-layout"></i> <span>Rendez-vous</span></a>
+</li>
+
+<li class="submenu">
+<a routerLink="/dashborad/addDoctor">
+<i class="fe fe-users"></i> 
+<span>Liste Médecins</span> 
+</a>
+</li>
+<li class="submenu">
+<a routerLink="/dashborad/addsect">
+<i class="fe fe-users"></i> 
+<span>Liste Secrétaires</span> 
+</a>
+</li>
+<li class="submenu">
+<a routerLink="/dashborad/addpatients">
+<i class="fe fe-users"></i> 
+<span>Liste Patients</span> 
+</a>
+</li>
+<li>
+<a routerLink="/dashborad/addservices">
+<i class="fe fe-activity"></i>
+<span>Liste Services</span>
+</a>
+</li>
+<li>
+<a routerLink="/dashborad/gereAgenda">
+<i class="fa-solid fa-calendar-day"></i>
+<span>Gérer Agenda</span>
+</a>
+</li>
+<li>
+<a routerLink="/dashborad/reviews"><i class="fe fe-star-o"></i> <span>Avis</span></a>
+</li>
+
+<li class="submenu">
+<a routerLink="/dashborad/rapportFact">
+<i class="fe fe-document"></i> 
+<span>Rapports de facturation</span> 
+</a>
+</li>
+<li>
+<a routerLink="/dashborad/profil" ><i class="fe fe-user-plus"></i> <span>Profil</span></a>
+</li>
+<li>
+<a routerLink="/dashborad/changerPassword">
+<i class="fa-solid fa-key"></i>
+<span>Change mot-passe</span>
+</a>
+</li>
+<li>
+<a routerLink="/login-admin">
+<i class="fa-solid fa-calendar-check"></i>
+<span>Se déconnecter</span>
+</a>
+</li>
+
+</ul>
+</div>
+</div>
+</div>
+
+
+<router-outlet></router-outlet> 
+
+
+

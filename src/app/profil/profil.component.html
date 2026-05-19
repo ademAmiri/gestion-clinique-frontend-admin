@@ -1,0 +1,89 @@
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="page-header">
+<div class="row">
+<div class="col">
+<h3 class="page-title">Profile</h3>
+<ul class="breadcrumb">
+<li class="breadcrumb-item"><a routerLink="/dashborad/mainAdmin">Tableau de bord</a></li>
+
+</ul>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-12" *ngFor="let a of admin">
+<div class="profile-header">
+<div class="row align-items-center">
+<div class="col-auto profile-image">
+<a href="#">
+<img class="rounded-circle" [src]="'http://localhost:8082/images/' + a.image" alt="User Image">
+</a>
+</div>
+<div class="col ml-md-n2 profile-user-info">
+<h4 class="user-name mb-0">{{ a.nom }} {{ a.prenom }}</h4>
+<h6 class="text-muted"><a href="https://doccure.dreamstechnologies.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e89a9189869c899184879aa8898c858186c68b8785">{{ a.email }}</a></h6>
+<div class="user-Location"><i class="fa-solid fa-phone"></i> {{ a.telephone }} </div>
+</div>
+</div>
+</div>
+<div class="tab-content profile-tab-cont">
+
+<div class="tab-pane fade show active" id="per_details_tab">
+
+<div class="row">
+<div class="col-lg-12">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title d-flex justify-content-between">
+<span>Informations détaillées</span>
+<a class="edit-link"  [routerLink]="['/dashborad/editProfil', a.id]"><i class="fa fa-edit me-1"></i>Edit</a>
+</h5>
+<div class="row">
+<p class="col-sm-2 text-muted">Nom  </p>
+<p class="col-sm-10">{{ a.nom }} </p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Prénom  </p>
+<p class="col-sm-10">{{ a.prenom }} </p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Cin</p>
+<p class="col-sm-10">{{ a.nationalID }}</p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Date de naissance</p>
+<p class="col-sm-10">{{ a.dateNaissance }}</p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Email</p>
+<p class="col-sm-10"><a href="#" class="__cf_email__" data-cfemail="2c464344424843496c49544d415c4049024f4341">{{ a.email }}</a></p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Téléphone</p>
+<p class="col-sm-10">{{ a.telephone }}</p>
+</div>
+<div class="row">
+<p class="col-sm-2 text-muted">Addresse</p>
+<p class="col-sm-10 mb-0">{{ a.ville }}<br>
+</div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+
+
+
+</div>
+</div>
+</div>
+</div>
+</div>

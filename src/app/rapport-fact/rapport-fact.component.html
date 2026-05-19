@@ -1,0 +1,75 @@
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="page-header">
+<div class="row">
+<div class="col-sm-12">
+<h3 class="page-title">Rapport de Facturation</h3>
+<ul class="breadcrumb">
+<li class="breadcrumb-item"><a routerLink="/dashborad/mainAdmin">Tableau de bord</a></li>
+</ul>
+</div>
+<div class="col-sm-5 col">
+<a routerLink="/dashborad/ajouterFacture" class="btn btn-primary float-end mt-2" style="margin-right: 84%;">Ajouter</a>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-sm-12">
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="datatable table table-hover table-center mb-0">
+<thead>
+<tr>
+<th>Numéro de Facture</th>
+<th>Nom du Service</th>
+<th>Nom du Médecin</th>
+<th>Nom du Patient</th>
+<th>Montant</th>
+<th>Date de Création</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let f of factures">
+    <td><a href="#">#IF{{ f.id_fact }}</a></td>
+
+    <!-- Spring sérialise service_M → serviceM en JSON -->
+    <td>{{ f.medecin?.service_M?.nom }}</td>
+
+    <td>{{ f.medecin?.nom }} {{ f.medecin?.prenom }}</td>
+
+    <td>{{ f.patient?.nom }} {{ f.patient?.prenom }}</td>
+
+    <td>{{ f.medecin?.service_M?.montant}}</td>
+
+    <td>{{ f.datefacture }}</td>
+
+<td>
+<div class="actions">
+<a [routerLink]="['/dashborad/editrapportFact', f.id_fact]" class="btn btn-sm bg-success-light me-2">
+<i class="fe fe-pencil"></i> Modifier
+</a>
+<a class="btn btn-sm bg-danger-light" (click)="deleteFacture(f.id_fact)">
+<i class="fe fe-trash"></i> Supprimer
+</a>
+</div>
+</td>
+</tr>
+
+
+
+
+
+
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

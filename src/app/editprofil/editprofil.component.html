@@ -1,0 +1,87 @@
+
+<div class="page-wrapper">
+<div class="content container-fluid">
+
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Personal Details</h5>
+<a class="btn-close" routerLink="/dashborad/profil" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+<form  [formGroup]="formAdmin" (ngSubmit)="updateAdmin()">
+<div class="row">
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Nom</label>
+<input type="text" class="form-control" formControlName="nom" [class.is-invalid]="formAdmin.get('nom')?.invalid && formAdmin.get('nom')?.touched" required>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Prénom</label>
+<input type="text" class="form-control" formControlName="prenom" [class.is-invalid]="formAdmin.get('prenom')?.invalid && formAdmin.get('prenom')?.touched" required>
+</div>
+</div>
+<div class="col-12">
+<div class="mb-3">
+<label class="mb-2">Date de naissance</label>
+<div class="cal-icon">
+<input type="text" class="form-control datetimepicker" formControlName="dateNaissance" [class.is-invalid]="formAdmin.get('dateNaissance')?.invalid && formAdmin.get('dateNaissance')?.touched" required>
+</div>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Cin</label>
+<input type="email" class="form-control" formControlName="nationalID" [class.is-invalid]="formAdmin.get('nationalID')?.invalid && formAdmin.get('nationalID')?.touched" required>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Image</label>
+<!-- Aperçu de l'image actuelle ou nouvelle -->
+    <div *ngIf="imagePreview" class="mb-2">
+      <img [src]="imagePreview" alt="Aperçu"
+        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+    </div>
+
+
+<!-- Input personnalisé avec nom actuel -->
+
+    
+    <input type="file" class="form-control" accept="image/*"
+      (change)="onFileSelected($event)" >
+    
+</div>
+</div>
+<div class="col-12">
+<h5 class="form-title"><span></span></h5>
+</div>
+<div class="col-12">
+<div class="mb-3">
+<label class="mb-2">Adresse</label>
+<input type="text" class="form-control" formControlName="ville" [class.is-invalid]="formAdmin.get('ville')?.invalid && formAdmin.get('ville')?.touched" required>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Email ID</label>
+<input type="text" class="form-control" formControlName="email" [class.is-invalid]="formAdmin.get('email')?.invalid && formAdmin.get('email')?.touched" required>
+</div>
+</div>
+<div class="col-12 col-sm-6">
+<div class="mb-3">
+<label class="mb-2">Téléphone</label>
+<input type="text" class="form-control" formControlName="telephone" [class.is-invalid]="formAdmin.get('telephone')?.invalid && formAdmin.get('telephone')?.touched" required>
+</div>
+</div>
+</div>
+<button type="submit" class="btn btn-primary w-100" [disabled]="formAdmin.invalid">Enregistrer</button>
+</form>
+</div>
+</div>
+</div>
+
+</div>
+</div>

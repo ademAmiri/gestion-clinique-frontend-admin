@@ -1,0 +1,170 @@
+<div class="page-wrapper">
+  <div class="content container-fluid">
+
+    <div class="page-header">
+      <div class="row">
+        <div class="col-sm-12">
+          <h3 class="page-title">Gestion des Agendas</h3>
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a routerLink="/dashborad/mainAdmin">Tableau de bord</a>
+            </li>
+            <li class="breadcrumb-item active">Agendas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sélection du médecin -->
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-4">
+                <label class="mb-1"><strong>Sélectionner un médecin :</strong></label>
+                <select class="form-control" [(ngModel)]="selectedMedecinId"
+                        (change)="onMedecinChange()">
+                  <option value="">-- Choisir un médecin --</option>
+                  <option *ngFor="let med of medecins" [value]="med.id">
+                    Dr. {{ med.nom }} {{ med.prenom }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedMedecinId">
+
+      <!-- Formulaire ajout créneau -->
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title mb-0">Ajouter un créneau</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+
+                <!-- ✅ Date réelle -->
+                <div class="col-md-4">
+                  <label>Date</label>
+                  <input type="date" class="form-control" [(ngModel)]="newCreneau.date">
+                </div>
+
+                <div class="col-md-3">
+                  <label>Heure début</label>
+                  <input type="time" class="form-control" [(ngModel)]="newCreneau.heureDebut">
+                </div>
+
+                <div class="col-md-3">
+                  <label>Heure fin</label>
+                  <input type="time" class="form-control" [(ngModel)]="newCreneau.heureFin">
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                  <button class="btn btn-primary w-100" (click)="addCreneau()">
+                    <i class="fe fe-plus"></i> Ajouter
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table des créneaux -->
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title mb-0">Créneaux existants</h4>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="datatable table table-hover table-center mb-0"
+                       *ngIf="agendas.length > 0; else noData">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Date</th>
+                      <th>Heure début</th>
+                      <th>Heure fin</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let a of agendas; let i = index">
+                      <td>#{{ i + 1 }}</td>
+
+                      <!-- Mode lecture -->
+                      <ng-container *ngIf="editingId !== a.id_Agenda">
+                        <td>{{ a.date }}</td>
+                        <td>{{ a.heureDebut }}</td>
+                        <td>{{ a.heureFin }}</td>
+                        <td>
+                          <div class="actions">
+                            <a class="btn btn-sm bg-success-light me-1"
+                               (click)="startEdit(a)">
+                              <i class="fe fe-pencil"></i> Modifier
+                            </a>
+                            <a class="btn btn-sm bg-danger-light"
+                               (click)="deleteCreneau(a.id_Agenda)">
+                              <i class="fe fe-trash"></i> Supprimer
+                            </a>
+                          </div>
+                        </td>
+                      </ng-container>
+
+                      <!-- Mode édition -->
+                      <ng-container *ngIf="editingId === a.id_Agenda">
+                        <td>
+                          <input type="date" class="form-control form-control-sm"
+                                 [(ngModel)]="editCreneau.date">
+                        </td>
+                        <td>
+                          <input type="time" class="form-control form-control-sm"
+                                 [(ngModel)]="editCreneau.heureDebut">
+                        </td>
+                        <td>
+                          <input type="time" class="form-control form-control-sm"
+                                 [(ngModel)]="editCreneau.heureFin">
+                        </td>
+                        <td>
+                          <div class="actions">
+                            <a class="btn btn-sm bg-primary-light me-1"
+                               (click)="saveEdit(a.id_Agenda)">
+                              <i class="fe fe-check"></i> Sauvegarder
+                            </a>
+                            <a class="btn btn-sm bg-secondary-light"
+                               (click)="cancelEdit()">
+                              <i class="fe fe-x"></i> Annuler
+                            </a>
+                          </div>
+                        </td>
+                      </ng-container>
+
+                    </tr>
+                  </tbody>
+                </table>
+
+                <ng-template #noData>
+                  <div class="text-center py-4">
+                    <i class="fe fe-calendar" style="font-size: 48px; color: #ccc;"></i>
+                    <p class="text-muted mt-2">Aucun créneau pour ce médecin.</p>
+                  </div>
+                </ng-template>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

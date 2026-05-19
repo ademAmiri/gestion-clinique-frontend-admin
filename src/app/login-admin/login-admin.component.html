@@ -1,0 +1,55 @@
+<div class="main-wrapper login-body">
+<div class="login-wrapper">
+<div class="container">
+<div class="loginbox">
+<div class="login-left">
+<img class="img-fluid" src="assets/img/med.png" alt="Logo">
+</div>
+<div class="login-right">
+<div class="login-right-wrap">
+<h1>Connexion</h1>
+<p class="account-subtitle">Accès à notre tableau de bord</p>
+
+<!-- ✅ Error Message -->
+ <div class="alert alert-danger" *ngIf="errorMessage">
+ {{ errorMessage }}
+</div>
+
+<form (ngSubmit)="onLogin()" #loginForm="ngForm">
+<div class="mb-3">
+<input type="email"  placeholder="Email"  class="form-control floating"  [(ngModel)]="username" name="username" required />
+</div>
+<div class="mb-3">
+<input class="form-control" type="password" placeholder="Mot de passe" [(ngModel)]="password" name="password" required />
+</div>
+<div class="mb-3">
+<!-- ✅ Submit Button -->
+                <button
+                  class="btn btn-primary w-100"
+                  type="submit"
+                  [disabled]="loading"
+                >
+                  <span *ngIf="loading">
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Connexion en cours...
+                  </span>
+                  <span *ngIf="!loading">Connexion</span>
+                </button>
+</div>
+</form>
+
+<div class="text-center forgotpass"><a routerLink="/forgot-password">Mot de passe oublié ?</a></div>
+<div class="login-or">
+<span class="or-line"></span>
+
+</div>
+
+
+
+<div class="text-center dont-have">Vous n’avez pas de compte ?  <a routerLink="/register">Registre</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

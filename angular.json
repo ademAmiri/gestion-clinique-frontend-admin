@@ -13,6 +13,9 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "allowedCommonJsDependencies": [
+        "sweetalert2"
+      ],
             "outputPath": "dist/projet1",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -94,5 +97,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7a830798-7925-4eb2-9ebb-02030425735b"
   }
 }
